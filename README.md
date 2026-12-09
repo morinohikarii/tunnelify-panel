@@ -112,6 +112,25 @@ test_panel.py          # unit + stub-server + demo smoke tests
 
 Python 3.10+, stdlib only.
 
+### Serverless variant (no server needed)
+
+There is also a **Cloudflare Workers + D1** version in
+[`serverless/`](serverless/) — same panel concept, no server at all:
+VLESS/Trojan/Shadowsocks over WS+TLS, D1 user storage, subscription links
+(base64/Clash/Sing-box), quota sentinel for the Workers free tier, and the
+same Persian-first UI. Deploy it with your own Cloudflare account
+(`npx wrangler deploy`); see
+[`serverless/README.md`](serverless/README.md) for the full guide.
+
+### نسخه‌ی سرورلس (بدون نیاز به سرور)
+
+یه نسخه‌ی **Cloudflare Workers + D1** هم تو پوشه‌ی
+[`serverless/`](serverless/) هست — همون مفهوم پنل، بدون هیچ سروری:
+VLESS/Trojan/Shadowsocks روی WS+TLS، ذخیره‌ی کاربر تو D1، لینک ساب
+(base64/Clash/Sing-box)، نگهبان سهمیه‌ی پلن رایگان ورکرها، و همون رابط
+فارسی. با حساب Cloudflare خودت نصبش کن (`npx wrangler deploy`)؛ راهنمای
+کامل تو [`serverless/README.md`](serverless/README.md) هست.
+
 ---
 
 <a id="persian"></a>
