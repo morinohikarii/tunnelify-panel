@@ -263,9 +263,13 @@ class XUIClient:
         ib = self.get_inbound()
         if not ib:
             return [], None
-        try:
-            settings = json.loads(ib.get("settings") or "{}")
-        except ValueError:
+        settings = ib.get("settings") or {}
+        if isinstance(settings, str):
+            try:
+                settings = json.loads(settings)
+            except ValueError:
+                settings = {}
+        if not isinstance(settings, dict):
             settings = {}
         stats = {}
         for st in ib.get("clientStats") or []:
