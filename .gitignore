@@ -1,0 +1,5 @@
+config.json
+users.json
+servers.json
+*.log
+__pycache__/
