@@ -269,6 +269,25 @@ class TestXUIClient(unittest.TestCase):
         self.assertEqual(users[0]["down"], 2000)
         self.assertEqual(ib["port"], 26881)
 
+    def test_list_users_dict_settings(self):
+        # Regression: real 3x-ui 3.11 returns inbound "settings" as a
+        # dict, not a JSON string (live SG panel, 9 Dec 2026).
+        import panel as panel_mod
+        ib = {"id": 1, "protocol": "vless", "port": 26881,
+              "settings": {"clients": [
+                  {"email": "a@test", "id": "uuid-1", "enable": True,
+                   "totalGB": 0, "expiryTime": 0, "subId": "abc"}]},
+              "streamSettings": {"realitySettings": {}},
+              "clientStats": [{"email": "a@test", "up": 10, "down": 20}]}
+        c = panel_mod.XUIClient({"panel": "http://127.0.0.1:1",
+                                 "user": "u", "password": "p"})
+        c.get_inbound = lambda: ib
+        users, got = c.list_users()
+        self.assertEqual(len(users), 1)
+        self.assertEqual(users[0]["email"], "a@test")
+        self.assertEqual(users[0]["up"], 10)
+        self.assertEqual(users[0]["down"], 20)
+
     def test_add_client(self):
         c = XUIClient(self.server)
         client_uuid, sub_id = c.add_client("new-user", 5 * 1024 ** 3, 30)
