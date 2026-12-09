@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل تانلیفای — Tunnelify Panel</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/qrcodegen.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">🛡</div>
+    <div>
+      <h1 data-i18n="brand">پنل تانلیفای</h1>
+      <p class="subtitle">Tunnelify Panel · <span data-i18n="brand_sub">پنل رایگان و متن‌باز VLESS</span></p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="demoBadge" class="badge demo" data-i18n="demo_badge">حالت دمو</span>
+    <button id="langBtn" class="btn ghost">EN</button>
+    <button id="loginBtn" class="btn ghost" data-i18n="login">ورود</button>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="dashboard" data-i18n="tab_dashboard">داشبورد</button>
+  <button class="tab" data-tab="users" data-i18n="tab_users">کاربران</button>
+  <button class="tab" data-tab="scanner" data-i18n="tab_scanner">اسکنر آی‌پی تمیز</button>
+  <button class="tab" data-tab="settings" data-i18n="tab_settings">تنظیمات</button>
+</nav>
+
+<main>
+  <!-- Dashboard -->
+  <section id="tab-dashboard" class="page active">
+    <div id="totals" class="cards"></div>
+    <h2 data-i18n="servers">سرورها</h2>
+    <div id="serverCards" class="cards"></div>
+  </section>
+
+  <!-- Users -->
+  <section id="tab-users" class="page">
+    <div class="card">
+      <h2 data-i18n="create_user">ساخت کاربر جدید</h2>
+      <form id="createForm" class="form-row">
+        <input id="fEmail" type="text" data-i18n-ph="ph_email" placeholder="نام کاربر (مثل mori-1)" required>
+        <input id="fGb" type="number" min="0" max="10000" value="10" data-i18n-ph="ph_gb" placeholder="حجم (گیگ، ۰ = نامحدود)">
+        <input id="fDays" type="number" min="1" max="3650" value="30" data-i18n-ph="ph_days" placeholder="روز">
+        <select id="fServer"></select>
+        <button type="submit" class="btn primary" data-i18n="create">ساختن</button>
+      </form>
+    </div>
+    <div class="card">
+      <div class="row-between">
+        <h2 data-i18n="users">کاربران</h2>
+        <input id="search" type="text" data-i18n-ph="ph_search" placeholder="جستجو…">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th data-i18n="th_user">کاربر</th>
+            <th data-i18n="th_status">وضعیت</th>
+            <th data-i18n="th_traffic">مصرف</th>
+            <th data-i18n="th_expiry">انقضا</th>
+            <th data-i18n="th_actions">عملیات</th>
+          </tr></thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scanner -->
+  <section id="tab-scanner" class="page">
+    <div class="card">
+      <h2 data-i18n="scan_title">اسکنر آی‌پی تمیز</h2>
+      <p class="muted" data-i18n="scan_desc">زمان اتصال TCP به آی‌پی‌های Cloudflare را اندازه می‌گیرد و سریع‌ترین‌ها را نشان می‌دهد. سریع‌ترین آی‌پی معمولاً تمیزترین مسیر را دارد.</p>
+      <button id="scanBtn" class="btn primary" data-i18n="scan_run">اجرای اسکن</button>
+      <span id="scanStatus" class="muted"></span>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>#</th><th>IP</th><th data-i18n="th_ping">پینگ</th><th></th>
+          </tr></thead>
+          <tbody id="scanBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section id="tab-settings" class="page">
+    <div class="card">
+      <h2 data-i18n="add_server">افزودن سرور 3x-ui</h2>
+      <form id="serverForm" class="form-col">
+        <input id="sName" type="text" data-i18n-ph="ph_srv_name" placeholder="نام سرور (مثل سنگاپور)" required>
+        <input id="sHost" type="text" data-i18n-ph="ph_srv_host" placeholder="هاست عمومی (مثل sg.example.com)" required>
+        <input id="sPanel" type="text" data-i18n-ph="ph_srv_panel" placeholder="آدرس پنل (مثل http://127.0.0.1:28765/mori-panel)" required>
+        <input id="sUser" type="text" data-i18n-ph="ph_srv_user" placeholder="نام کاربری پنل">
+        <input id="sPass" type="password" data-i18n-ph="ph_srv_pass" placeholder="رمز پنل (اختیاری — یا pass_file در کانفیگ)">
+        <input id="sInbound" type="number" min="0" value="0" data-i18n-ph="ph_srv_inbound" placeholder="inbound_id (۰ = خودکار، اولین VLESS)">
+        <button type="submit" class="btn primary" data-i18n="add">افزودن</button>
+      </form>
+      <p id="serverNote" class="muted"></p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="about">درباره</h2>
+      <p class="muted" data-i18n="about_text">پنل تانلیفای یک ابزار رایگان و متن‌باز (MIT) است که روی سرور خودت اجرا می‌شود و کاربرهای VLESS را روی پنل‌های 3x-ui مدیریت می‌کند. این پنل با ربات فروشگاهی @tunnelifybot فرق دارد — همان خانواده‌ی برند، ولی محصولی جداست: ربات فروشگاه اشتراک می‌فروشد، این پنل یک ابزار رایگان برای همه است.</p>
+      <p class="muted"><span data-i18n="version">نسخه</span>: <span id="version">—</span></p>
+    </div>
+  </section>
+</main>
+
+<!-- User detail modal -->
+<div id="userModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose">✕</button>
+    <h2 id="mEmail">—</h2>
+    <div id="mQr" class="qr"></div>
+    <div class="code-box" id="mLink">—</div>
+    <div class="row">
+      <button class="btn primary" id="mCopyLink" data-i18n="copy_link">کپی لینک</button>
+      <button class="btn" id="mCopyQr" data-i18n="copy_qr">کپی QR</button>
+    </div>
+    <div id="mStats" class="muted"></div>
+    <div class="row">
+      <button class="btn" id="mToggle">—</button>
+      <button class="btn" id="mExtend" data-i18n="extend">تمدید</button>
+      <button class="btn" id="mReset" data-i18n="reset">ریست مصرف</button>
+      <button class="btn danger" id="mDelete" data-i18n="delete">حذف</button>
+    </div>
+  </div>
+</div>
+
+<!-- Login modal -->
+<div id="loginModal" class="modal hidden">
+  <div class="modal-card small">
+    <button class="modal-close" id="loginClose">✕</button>
+    <h2 data-i18n="login">ورود</h2>
+    <form id="loginForm" class="form-col">
+      <input id="loginPass" type="password" data-i18n-ph="ph_admin_pass" placeholder="رمز ادمین" required>
+      <button type="submit" class="btn primary" data-i18n="login">ورود</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
