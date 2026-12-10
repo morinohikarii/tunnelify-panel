@@ -402,6 +402,31 @@ class TestDemoServer(unittest.TestCase):
         self.assertTrue(data["demo"])
         self.assertFalse(data["auth_required"])
 
+    def test_scanner_radar(self):
+        # The clean-IP scanner must show a radar sweep while scanning.
+        code, body = http_get(self.base + "/")
+        self.assertEqual(code, 200)
+        text = body.decode("utf-8")
+        self.assertIn('id="radarBox"', text)
+        self.assertIn('id="radarBox" class="hidden"', text,
+                      "radar starts hidden")
+        self.assertIn('class="radar"', text)
+        code, css = http_get(self.base + "/static/style.css")
+        self.assertEqual(code, 200)
+        css_text = css.decode("utf-8")
+        self.assertIn(".radar", css_text)
+        self.assertIn("conic-gradient", css_text)
+        self.assertIn("@keyframes radar-spin", css_text)
+        code, js = http_get(self.base + "/static/app.js")
+        self.assertEqual(code, 200)
+        js_text = js.decode("utf-8")
+        self.assertIn("function showRadar", js_text)
+        self.assertIn('showRadar(true)', js_text)
+        self.assertIn('showRadar(false)', js_text)
+        # copy must have a textarea fallback with visible feedback
+        self.assertIn("execCommand", js_text)
+        self.assertIn("copied", js_text)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
