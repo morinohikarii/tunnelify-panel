@@ -282,9 +282,18 @@ async function userAction(action, extra = {}) {
 
 /* ---------- scanner ---------- */
 
+function showRadar(on) {
+  const box = $("#radarBox");
+  if (!box) return;
+  box.classList.toggle("hidden", !on);
+  const tx = $("#radarText");
+  if (tx) tx.textContent = on ? t("scan_running") : "";
+}
+
 async function runScan() {
   $("#scanBtn").disabled = true;
   $("#scanStatus").textContent = t("scan_running");
+  showRadar(true);
   try {
     const data = await api("/api/scan");
     scanResults = data.results || [];
@@ -298,6 +307,7 @@ async function runScan() {
   } catch (e) {
     toast(t("err") + ": " + e.message);
   }
+  showRadar(false);
   $("#scanBtn").disabled = false;
 }
 
