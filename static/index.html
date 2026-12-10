@@ -77,6 +77,14 @@
       <p class="muted" data-i18n="scan_desc">زمان اتصال TCP به آی‌پی‌های Cloudflare را اندازه می‌گیرد و سریع‌ترین‌ها را نشان می‌دهد. سریع‌ترین آی‌پی معمولاً تمیزترین مسیر را دارد.</p>
       <button id="scanBtn" class="btn primary" data-i18n="scan_run">اجرای اسکن</button>
       <span id="scanStatus" class="muted"></span>
+      <div id="radarBox" class="hidden">
+        <div class="radar">
+          <span class="blip" style="left:30%;top:26%"></span>
+          <span class="blip" style="left:64%;top:58%"></span>
+          <span class="blip" style="left:44%;top:72%"></span>
+        </div>
+        <p class="muted" style="text-align:center" id="radarText"></p>
+      </div>
       <div class="table-wrap">
         <table>
           <thead><tr>
