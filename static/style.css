@@ -138,6 +138,27 @@ th { color: var(--muted); font-weight: 600; white-space: nowrap; }
   background: var(--bg2); border: 1px solid var(--violet);
   padding: 10px 18px; border-radius: 12px; z-index: 99;
 }
+.radar {
+  width: 150px; height: 150px; border-radius: 50%; margin: 14px auto;
+  position: relative; border: 1px solid rgba(45, 212, 191, 0.4);
+  background: repeating-radial-gradient(circle at center, transparent 0 24px, rgba(45, 212, 191, 0.25) 24px 25px),
+    radial-gradient(circle, rgba(45, 212, 191, 0.14), transparent 70%);
+  overflow: hidden;
+}
+.radar::before {
+  content: ""; position: absolute; inset: 0;
+  background: conic-gradient(from 0deg, rgba(45, 212, 191, 0.75), transparent 90deg);
+  animation: radar-spin 1.6s linear infinite;
+}
+.radar::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px;
+  margin: -4px 0 0 -4px; border-radius: 50%; background: var(--teal);
+}
+.radar .blip {
+  position: absolute; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--teal); box-shadow: 0 0 8px var(--teal);
+}
+@keyframes radar-spin { to { transform: rotate(360deg); } }
 @media (max-width: 640px) {
   .topbar, main { padding-inline: 12px; }
   .tabs { padding-inline: 12px; }
